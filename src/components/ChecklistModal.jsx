@@ -38,7 +38,7 @@ function ChecklistModal({
     const [checklistName, setChecklistName] =
         useState("");
 
-    const [itemName, setItemName] = useState("");
+    const [itemNames, setItemNames] = useState({});
 
     const fetchChecklists = async () => {
         if (!card) return;
@@ -93,7 +93,10 @@ function ChecklistModal({
     const handleCreateCheckItem = async (
         checklistId
     ) => {
-        if (!itemName.trim()) return;
+        const itemName =
+            itemNames[checklistId];
+
+        if (!itemName?.trim()) return;
 
         try {
             await createCheckItem(
@@ -101,7 +104,10 @@ function ChecklistModal({
                 itemName
             );
 
-            setItemName("");
+            setItemNames((prev) => ({
+                ...prev,
+                [checklistId]: "",
+            }));
 
             fetchChecklists();
         } catch (error) {
@@ -157,9 +163,7 @@ function ChecklistModal({
                         placeholder="Checklist Name"
                         value={checklistName}
                         onChange={(e) =>
-                            setChecklistName(
-                                e.target.value
-                            )
+                            setChecklistName(e.target.value)
                         }
                     />
 
@@ -249,11 +253,12 @@ function ChecklistModal({
                             <div className="mt-4 flex gap-2">
                                 <Input
                                     placeholder="Add Item"
-                                    value={itemName}
+                                    value={itemNames[checklist.id] || ""}
                                     onChange={(e) =>
-                                        setItemName(
-                                            e.target.value
-                                        )
+                                        setItemNames((prev) => ({
+                                            ...prev,
+                                            [checklist.id]: e.target.value,
+                                        }))
                                     }
                                 />
 
