@@ -1,23 +1,19 @@
-
-import { Layout } from "antd";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import BoardsPage from "./pages/BoardsPage";
-
-const { Content } = Layout;
+import BoardDetailsPage from "./pages/BoardDetailsPage";
 
 function App() {
   return (
-    <Layout
-      className="min-h-screen bg-[#1d2125]"
-    >
+    <div className="min-h-screen bg-[#1d2125]">
       <Navbar />
 
-      <Content
-        className="min-h-screen bg-[#1d2125] p-10"
-      >
-        <BoardsPage />
-      </Content>
-    </Layout>
+      <Routes>
+        <Route path="/" element={<Navigate to="/boards" />} />
+        <Route path="/boards" element={<BoardsPage />} />
+        <Route path="/boards/:boardId" element={<BoardDetailsPage />} />
+      </Routes>
+    </div>
   );
 }
 
