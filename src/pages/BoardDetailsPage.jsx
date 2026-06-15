@@ -55,7 +55,7 @@ function BoardDetailsPage() {
 
     return (
         <>
-            <div className="h-[calc(100vh-64px)] bg-[#1d2125]">
+            <div className="h-[calc(100vh-64px)] bg-[#135486]">
                 <div className="h-full overflow-auto p-4">
                     <div className="flex gap-4 min-w-max">
                         {lists.map((list) => (

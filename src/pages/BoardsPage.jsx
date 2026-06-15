@@ -39,7 +39,7 @@ export default function BoardsPage() {
 
   return (
     <>
-      <div className="min-h-[calc(100vh-64px)] w-full bg-[#1d2125] px-6 py-8">
+      <div className="min-h-[calc(100vh-64px)] w-full bg-[#135486] px-6 py-8">
         <div className="mx-auto max-w-7xl">
           <h1 className="mb-8 text-3xl font-bold text-white">
             Your Boards

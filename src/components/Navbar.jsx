@@ -11,7 +11,7 @@ function Navbar() {
     <Header
       style={{
         background: "#1d2125",
-        padding: 0,
+        padding: 10,
       }}
       className="relative flex items-center justify-center border-b border-[#2c333a]"
     >
