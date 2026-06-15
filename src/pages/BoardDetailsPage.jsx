@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Card, Modal, Input, Button } from "antd";
+import ChecklistModal from "../components/ChecklistModal";
 
 import {
     getLists,
@@ -25,6 +26,9 @@ function BoardDetailsPage() {
     const [cardName, setCardName] = useState("");
     const [selectedListId, setSelectedListId] = useState(null);
     const [cardModalOpen, setCardModalOpen] = useState(false);
+
+    const [selectedCard, setSelectedCard] = useState(null);
+    const [checklistModalOpen, setChecklistModalOpen] = useState(false);
 
     const fetchCards = async (listId) => {
         try {
@@ -131,6 +135,10 @@ function BoardDetailsPage() {
                                     {cards[list.id]?.map((card) => (
                                         <div
                                             key={card.id}
+                                            onClick={() => {
+                                                setSelectedCard(card);
+                                                setChecklistModalOpen(true);
+                                            }}
                                             className="rounded-lg bg-gray-100 p-3 shadow"
                                         >
                                             <div className="flex items-center justify-between">
@@ -234,6 +242,14 @@ function BoardDetailsPage() {
                     }
                 />
             </Modal>
+
+            <ChecklistModal
+                open={checklistModalOpen}
+                onClose={() =>
+                    setChecklistModalOpen(false)
+                }
+                card={selectedCard}
+            />
         </>
     );
 }
