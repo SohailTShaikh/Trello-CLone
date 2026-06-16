@@ -138,7 +138,7 @@ export default function ChecklistModal({ open, onClose, card, }) {
                                     {checklist.name}
                                 </h3>
 
-                                <Button danger size="small" onClick={() => handleDeleteChecklist(checklist.id)}>
+                                <Button size="small" onClick={() => handleDeleteChecklist(checklist.id)}>
                                     Delete
                                 </Button>
                             </div>
@@ -155,7 +155,7 @@ export default function ChecklistModal({ open, onClose, card, }) {
                                                 {item.name}
                                             </Checkbox>
 
-                                            <Button danger size="small" onClick={() => handleDeleteCheckItem(checklist.id, item.id)}>
+                                            <Button size="small" onClick={() => handleDeleteCheckItem(checklist.id, item.id)}>
                                                 Delete
                                             </Button>
                                         </div>

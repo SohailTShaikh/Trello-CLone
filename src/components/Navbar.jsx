@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 const { Header } = Layout;
 
-function Navbar() {
+export default  function Navbar() {
   const navigate = useNavigate();
 
   return (
@@ -21,5 +21,3 @@ function Navbar() {
     </Header>
   );
 }
-
-export default Navbar;
