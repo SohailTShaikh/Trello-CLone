@@ -1,43 +1,13 @@
-import {
-    Modal,
-    Button,
-    Input,
-    Card,
-} from "antd";
-import {
-    useEffect,
-    useState,
-} from "react";
+import { Modal, Button, Input, Card, } from "antd";
+import { useEffect, useState, } from "react";
+import { getChecklists, createChecklist, deleteChecklist, } from "../services/checklistService";
+import { Checkbox, Progress, } from "antd";
+import { createCheckItem, deleteCheckItem, updateCheckItemState, } from "../services/checkItemService";
 
-import {
-    getChecklists,
-    createChecklist,
-    deleteChecklist,
-} from "../services/checklistService";
+export default function ChecklistModal({ open, onClose, card, }) {
 
-import {
-    Checkbox,
-    Progress,
-} from "antd";
-
-import {
-    createCheckItem,
-    deleteCheckItem,
-    updateCheckItemState,
-} from "../services/checkItemService";
-
-function ChecklistModal({
-    open,
-    onClose,
-    card,
-}) {
-    const [checklists, setChecklists] = useState(
-        []
-    );
-
-    const [checklistName, setChecklistName] =
-        useState("");
-
+    const [checklists, setChecklists] = useState([]);
+    const [checklistName, setChecklistName] = useState("");
     const [itemNames, setItemNames] = useState({});
 
     const fetchChecklists = async () => {
@@ -150,29 +120,12 @@ function ChecklistModal({
     };
 
     return (
-        <Modal
-            title={card?.name}
-            open={open}
-            footer={null}
-            width={800}
-            onCancel={onClose}
-        >
+        <Modal title={card?.name} open={open} footer={null} width={800} onCancel={onClose}>
             <div className="space-y-4">
                 <div className="flex gap-2">
-                    <Input
-                        placeholder="Checklist Name"
-                        value={checklistName}
-                        onChange={(e) =>
-                            setChecklistName(e.target.value)
-                        }
-                    />
+                    <Input placeholder="Checklist Name" value={checklistName} onChange={(e) => setChecklistName(e.target.value)} />
 
-                    <Button
-                        type="primary"
-                        onClick={
-                            handleCreateChecklist
-                        }
-                    >
+                    <Button type="primary" onClick={handleCreateChecklist}>
                         Create Checklist
                     </Button>
                 </div>
@@ -185,64 +138,24 @@ function ChecklistModal({
                                     {checklist.name}
                                 </h3>
 
-                                <Button
-                                    danger
-                                    size="small"
-                                    onClick={() =>
-                                        handleDeleteChecklist(
-                                            checklist.id
-                                        )
-                                    }
-                                >
+                                <Button danger size="small" onClick={() => handleDeleteChecklist(checklist.id)}>
                                     Delete
                                 </Button>
                             </div>
 
-                            <Progress
-                                percent={
-                                    checklist.checkItems.length
-                                        ? Math.round(
-                                            (checklist.checkItems.filter(
-                                                (item) =>
-                                                    item.state ===
-                                                    "complete"
-                                            ).length /
-                                                checklist.checkItems.length) *
-                                            100
-                                        )
-                                        : 0
-                                }
-                            />
+                            <Progress percent={checklist.checkItems.length ? Math.round(
+                                (checklist.checkItems.filter((item) =>
+                                    item.state === "complete").length / checklist.checkItems.length) * 100) : 0} />
 
                             <div className="mt-4 space-y-2">
                                 {checklist.checkItems.map(
                                     (item) => (
-                                        <div
-                                            key={item.id}
-                                            className="flex items-center justify-between"
-                                        >
-                                            <Checkbox
-                                                checked={
-                                                    item.state ===
-                                                    "complete"
-                                                }
-                                                onChange={() =>
-                                                    handleToggleCheckItem(item)
-                                                }
-                                            >
+                                        <div key={item.id} className="flex items-center justify-between">
+                                            <Checkbox checked={item.state === "complete"} onChange={() => handleToggleCheckItem(item)}>
                                                 {item.name}
                                             </Checkbox>
 
-                                            <Button
-                                                danger
-                                                size="small"
-                                                onClick={() =>
-                                                    handleDeleteCheckItem(
-                                                        checklist.id,
-                                                        item.id
-                                                    )
-                                                }
-                                            >
+                                            <Button danger size="small" onClick={() => handleDeleteCheckItem(checklist.id, item.id)}>
                                                 Delete
                                             </Button>
                                         </div>
@@ -251,25 +164,15 @@ function ChecklistModal({
                             </div>
 
                             <div className="mt-4 flex gap-2">
-                                <Input
-                                    placeholder="Add Item"
-                                    value={itemNames[checklist.id] || ""}
+                                <Input placeholder="Add Item" value={itemNames[checklist.id] || ""}
                                     onChange={(e) =>
                                         setItemNames((prev) => ({
-                                            ...prev,
-                                            [checklist.id]: e.target.value,
+                                            ...prev, [checklist.id]: e.target.value,
                                         }))
                                     }
                                 />
 
-                                <Button
-                                    type="primary"
-                                    onClick={() =>
-                                        handleCreateCheckItem(
-                                            checklist.id
-                                        )
-                                    }
-                                >
+                                <Button type="primary" onClick={() => handleCreateCheckItem(checklist.id)}>
                                     Add
                                 </Button>
                             </div>
@@ -281,4 +184,3 @@ function ChecklistModal({
     );
 }
 
-export default ChecklistModal;

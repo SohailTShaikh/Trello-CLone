@@ -69,21 +69,14 @@ export default function BoardsPage() {
         </div>
       </div>
 
-      <Modal
-        title="Create Board"
-        open={open}
-        onOk={handleCreateBoard}
+      <Modal title="Create Board" open={open} onOk={handleCreateBoard}
         onCancel={() => {
           setOpen(false);
           setBoardName("");
         }}
         okText="Create"
       >
-        <Input
-          placeholder="Enter board name"
-          value={boardName}
-          onChange={(e) => setBoardName(e.target.value)}
-        />
+        <Input placeholder="Enter board name" value={boardName} onChange={(e) => setBoardName(e.target.value)} />
       </Modal>
     </>
   );
