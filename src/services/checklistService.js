@@ -20,10 +20,7 @@ export const getChecklists = async (cardId) => {
     return response.data;
 };
 
-export const createChecklist = async (
-    cardId,
-    checklistName
-) => {
+export const createChecklist = async (cardId,checklistName) => {
     const response = await axios.post(
         `${BASE_URL}/checklists`,
         {},
@@ -40,9 +37,7 @@ export const createChecklist = async (
     return response.data;
 };
 
-export const deleteChecklist = async (
-    checklistId
-) => {
+export const deleteChecklist = async (checklistId) => {
     await axios.delete(
         `${BASE_URL}/checklists/${checklistId}`,
         {

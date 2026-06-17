@@ -40,11 +40,7 @@ export const deleteCheckItem = async (
     );
 };
 
-export const updateCheckItemState = async (
-    cardId,
-    checkItemId,
-    state
-) => {
+export const updateCheckItemState = async (cardId, checkItemId, state) => {
     const response = await axios.put(
         `${BASE_URL}/cards/${cardId}/checkItem/${checkItemId}`,
         null,
