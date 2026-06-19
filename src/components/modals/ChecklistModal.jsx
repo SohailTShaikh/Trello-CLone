@@ -77,9 +77,15 @@ export default function ChecklistModal({ open, onClose, card }) {
         }
     };
 
-    const handleDeleteCheckItem = async (checklistId, checkItemId) => {
+    const handleDeleteCheckItem = async (
+        checklistId,
+        checkItemId
+    ) => {
         try {
-            await deleteCheckItem(checklistId, checkItemId);
+            await deleteCheckItem(
+                checklistId,
+                checkItemId
+            );
 
             fetchChecklists();
         } catch (error) {
@@ -104,7 +110,16 @@ export default function ChecklistModal({ open, onClose, card }) {
     };
 
     return (
-        <Modal title={card?.name} open={open} footer={null} width={800} onCancel={onClose}>
+        <Modal title={
+            <div className="w-full min-w-0 pr-6 line-clamp-2">
+                {card?.name}
+            </div>
+        } open={open} footer={null} width={800} onCancel={onClose} styles={{
+            body: {
+                maxHeight: "70vh",
+                overflowY: "auto",
+            },
+        }}>
             <div className="space-y-4">
                 <div className="flex gap-2">
                     <Input placeholder="Checklist Name" value={checklistName} onChange={(e) => setChecklistName(e.target.value)} />
@@ -115,9 +130,9 @@ export default function ChecklistModal({ open, onClose, card }) {
                 </div>
 
                 {checklists.map((checklist) => (
-                    <Card key={checklist.id}>
-                        <div className="mb-4 flex items-center justify-between">
-                            <h3 className="font-semibold">
+                    <Card key={checklist.id} bodyStyle={{ padding: 16, overflow: "hidden" }}>
+                        <div className="mb-4 flex items-start justify-between gap-2">
+                            <h3 className="flex-1 min-w-0 break-words font-semibold">
                                 {checklist.name}
                             </h3>
 
@@ -133,10 +148,21 @@ export default function ChecklistModal({ open, onClose, card }) {
                         <div className="mt-4 space-y-2">
                             {checklist.checkItems.map(
                                 (item) => (
-                                    <div key={item.id} className="flex items-center justify-between">
-                                        <Checkbox checked={item.state === "complete"} onChange={() => handleToggleCheckItem(item)}>
-                                            {item.name}
-                                        </Checkbox>
+                                    <div key={item.id} className="flex items-start justify-between gap-2">
+                                        <div className="flex-1 min-w-0">
+                                            <Checkbox
+                                                checked={item.state === "complete"}
+                                                onChange={() => handleToggleCheckItem(item)}
+                                                style={{alignItems: "flex-start", whiteSpace: "normal", maxWidth: "100%",
+                                                }}
+                                            >
+                                                <span style={{display: "inline",whiteSpace: "normal",overflowWrap: "anywhere",wordBreak: "break-word"}}
+                                                    className={item.state === "complete"? "line-through text-gray-400" : ""}
+                                                >
+                                                    {item.name}
+                                                </span>
+                                            </Checkbox>
+                                        </div>
 
                                         <Button size="small" onClick={() => handleDeleteCheckItem(checklist.id, item.id)}>
                                             Delete
@@ -146,16 +172,23 @@ export default function ChecklistModal({ open, onClose, card }) {
                             )}
                         </div>
 
-                        <div className="mt-4 flex gap-2">
-                            <Input placeholder="Add Item" value={itemNames[checklist.id] || ""}
+                        <div className="mt-4 flex gap-2 w-full min-w-0 overflow-hidden">
+                            <Input
+                                className="flex-1 min-w-0"
+                                placeholder="Add Item"
+                                value={itemNames[checklist.id] || ""}
                                 onChange={(e) =>
                                     setItemNames((prev) => ({
-                                        ...prev, [checklist.id]: e.target.value,
+                                        ...prev,
+                                        [checklist.id]: e.target.value,
                                     }))
                                 }
                             />
 
-                            <Button type="primary" onClick={() => handleCreateCheckItem(checklist.id)}>
+                            <Button
+                                type="primary"
+                                onClick={() => handleCreateCheckItem(checklist.id)}
+                            >
                                 Add
                             </Button>
                         </div>
