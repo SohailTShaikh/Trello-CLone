@@ -1,8 +1,8 @@
 import { Modal, Button, Input, Card, } from "antd";
 import { useEffect, useState, } from "react";
-import { getChecklists, createChecklist, deleteChecklist, } from "../services/checklistService";
+import { getChecklists, createChecklist, deleteChecklist, } from "../../services/checklistService";
 import { Checkbox, Progress, } from "antd";
-import { createCheckItem, deleteCheckItem, updateCheckItemState, } from "../services/checkItemService";
+import { createCheckItem, deleteCheckItem, updateCheckItemState, } from "../../services/checkItemService";
 
 export default function ChecklistModal({ open, onClose, card }) {
 

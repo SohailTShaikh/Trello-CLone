@@ -1,6 +1,6 @@
 
 import { Card, Button } from "antd";
-import CardItem from "./CardItem";
+import CardItem from "./items/CardItem";
 
 function ListColumn({ list, cards, onDeleteList, onAddCard, onDeleteCard, onOpenChecklist, }) {
     return (

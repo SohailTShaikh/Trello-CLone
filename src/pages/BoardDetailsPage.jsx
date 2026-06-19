@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { Card } from "antd";
 import { useParams } from "react-router-dom";
 
-import ChecklistModal from "../components/ChecklistModal";
+import ChecklistModal from "../components/modals/ChecklistModal";
 import ListColumn from "../components/ListColumn";
-import CreateListModal from "../components/CreateListModal";
-import CreateCardModal from "../components/CreateCardModal";
+import CreateListModal from "../components/modals/CreateListModal";
+import CreateCardModal from "../components/modals/CreateCardModal";
 
 import { getLists, createList, deleteList, } from "../services/listService";
 
