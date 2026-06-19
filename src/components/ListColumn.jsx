@@ -2,7 +2,7 @@
 import { Card, Button } from "antd";
 import CardItem from "./items/CardItem";
 
-function ListColumn({ list, cards, onDeleteList, onAddCard, onDeleteCard, onOpenChecklist, }) {
+export default function ListColumn({ list, cards, onDeleteList, onAddCard, onDeleteCard, onOpenChecklist, }) {
     return (
         <Card className="min-w-[300px] shrink-0" title={list.name} extra={
             <Button size="small" onClick={() => onDeleteList(list.id)}>
@@ -23,4 +23,3 @@ function ListColumn({ list, cards, onDeleteList, onAddCard, onDeleteCard, onOpen
     );
 }
 
-export default ListColumn;
