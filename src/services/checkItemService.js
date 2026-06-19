@@ -6,10 +6,7 @@ const TOKEN = import.meta.env.VITE_TRELLO_TOKEN;
 
 const BASE_URL = "https://api.trello.com/1";
 
-export const createCheckItem = async (
-    checklistId,
-    name
-) => {
+export const createCheckItem = async (checklistId, name) => {
     const response = await axios.post(
         `${BASE_URL}/checklists/${checklistId}/checkItems`,
         null,
@@ -25,10 +22,7 @@ export const createCheckItem = async (
     return response.data;
 };
 
-export const deleteCheckItem = async (
-    checklistId,
-    checkItemId
-) => {
+export const deleteCheckItem = async (checklistId, checkItemId) => {
     await axios.delete(
         `${BASE_URL}/checklists/${checklistId}/checkItems/${checkItemId}`,
         {

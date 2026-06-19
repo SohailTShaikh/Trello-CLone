@@ -68,13 +68,3 @@ Users can:
 - Mark items as completed
 - View checklist completion progress
 
-
-## 🔑 Environment Variables
-
-Create a `.env` file in the project root.
-
-Inside env
-VITE_TRELLO_API_KEY=YOUR_API_KEY
-VITE_TRELLO_TOKEN=YOUR_TOKEN
-
-Replace the values with your Trello API credentials.
