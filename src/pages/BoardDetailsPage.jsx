@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Card } from "antd";
 import { useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 import ChecklistModal from "../components/modals/ChecklistModal";
 import ListColumn from "../components/ListColumn";
@@ -9,6 +10,7 @@ import CreateCardModal from "../components/modals/CreateCardModal";
 
 import { getLists, createList, deleteList, } from "../services/listService";
 import { getCards, createCard, deleteCard, } from "../services/cardService";
+import { getBoard } from "../services/boardService";
 
 export default function BoardDetailsPage() {
     const { boardId } = useParams();
@@ -22,6 +24,14 @@ export default function BoardDetailsPage() {
     const [cardModalOpen, setCardModalOpen] = useState(false);
     const [selectedCard, setSelectedCard] = useState(null);
     const [checklistModalOpen, setChecklistModalOpen] = useState(false);
+    const [boardName, setBoardName] = useState("");
+
+    const fetchBoard = async () => {
+        try {
+            const data = await getBoard(boardId);
+            setBoardName(data.name);
+        } catch (error) { }
+    };
 
     const fetchCards = async (listId) => {
         try {
@@ -44,6 +54,7 @@ export default function BoardDetailsPage() {
     };
 
     useEffect(() => {
+        fetchBoard();
         fetchLists();
     }, [boardId]);
 
@@ -85,6 +96,10 @@ export default function BoardDetailsPage() {
 
     return (
         <>
+            <Helmet>
+                <title>{boardName ? `${boardName} | Trello` : "Trello"}</title>
+            </Helmet>
+
             <div className="h-[calc(100vh-64px)] bg-[#135486]">
                 <div className="h-full overflow-x-auto overflow-y-hidden p-4">
                     <div className="flex min-w-max items-start gap-4">

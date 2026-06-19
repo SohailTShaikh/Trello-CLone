@@ -19,3 +19,11 @@ export const createBoard = async (name) => {
 
   return response.data;
 };
+
+export const getBoard = async (boardId) => {
+  const response = await trelloApi.get(`/boards/${boardId}`, {
+    params: authParams,
+  });
+
+  return response.data;
+};

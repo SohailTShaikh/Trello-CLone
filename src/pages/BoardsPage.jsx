@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Card, Modal, Input, Row, Col } from "antd";
 import { getBoards, createBoard } from "../services/boardService";
 import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 export default function BoardsPage() {
   const [boards, setBoards] = useState([]);
@@ -37,6 +38,10 @@ export default function BoardsPage() {
 
   return (
     <>
+      <Helmet>
+        <title>Boards | Trello</title>
+      </Helmet>
+
       <div className="min-h-[calc(100vh-64px)] w-full bg-[#135486] px-6 py-8">
         <div className="mx-auto max-w-7xl">
           <h1 className="mb-8 text-3xl font-bold text-white">
