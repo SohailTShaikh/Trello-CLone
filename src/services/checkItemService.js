@@ -1,20 +1,13 @@
-
-import axios from "axios";
-
-const API_KEY = import.meta.env.VITE_TRELLO_API_KEY;
-const TOKEN = import.meta.env.VITE_TRELLO_TOKEN;
-
-const BASE_URL = "https://api.trello.com/1";
+import { trelloApi, authParams } from "../api/trelloApi";
 
 export const createCheckItem = async (checklistId, name) => {
-    const response = await axios.post(
-        `${BASE_URL}/checklists/${checklistId}/checkItems`,
+    const response = await trelloApi.post(
+        `/checklists/${checklistId}/checkItems`,
         null,
         {
             params: {
+                ...authParams,
                 name,
-                key: API_KEY,
-                token: TOKEN,
             },
         }
     );
@@ -23,26 +16,22 @@ export const createCheckItem = async (checklistId, name) => {
 };
 
 export const deleteCheckItem = async (checklistId, checkItemId) => {
-    await axios.delete(
-        `${BASE_URL}/checklists/${checklistId}/checkItems/${checkItemId}`,
+    await trelloApi.delete(
+        `/checklists/${checklistId}/checkItems/${checkItemId}`,
         {
-            params: {
-                key: API_KEY,
-                token: TOKEN,
-            },
+            params: authParams,
         }
     );
 };
 
 export const updateCheckItemState = async (cardId, checkItemId, state) => {
-    const response = await axios.put(
-        `${BASE_URL}/cards/${cardId}/checkItem/${checkItemId}`,
+    const response = await trelloApi.put(
+        `/cards/${cardId}/checkItem/${checkItemId}`,
         null,
         {
             params: {
+                ...authParams,
                 state,
-                key: API_KEY,
-                token: TOKEN,
             },
         }
     );

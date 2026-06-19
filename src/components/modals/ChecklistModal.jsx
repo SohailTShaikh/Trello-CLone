@@ -77,15 +77,9 @@ export default function ChecklistModal({ open, onClose, card }) {
         }
     };
 
-    const handleDeleteCheckItem = async (
-        checklistId,
-        checkItemId
-    ) => {
+    const handleDeleteCheckItem = async (checklistId, checkItemId) => {
         try {
-            await deleteCheckItem(
-                checklistId,
-                checkItemId
-            );
+            await deleteCheckItem(checklistId, checkItemId);
 
             fetchChecklists();
         } catch (error) {

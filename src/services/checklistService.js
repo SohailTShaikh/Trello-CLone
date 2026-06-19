@@ -1,35 +1,25 @@
-
-import axios from "axios";
-
-const API_KEY = import.meta.env.VITE_TRELLO_API_KEY;
-const TOKEN = import.meta.env.VITE_TRELLO_TOKEN;
-
-const BASE_URL = "https://api.trello.com/1";
+import { trelloApi, authParams } from "../api/trelloApi";
 
 export const getChecklists = async (cardId) => {
-    const response = await axios.get(
-        `${BASE_URL}/cards/${cardId}/checklists`,
+    const response = await trelloApi.get(
+        `/cards/${cardId}/checklists`,
         {
-            params: {
-                key: API_KEY,
-                token: TOKEN,
-            },
+            params: authParams,
         }
     );
 
     return response.data;
 };
 
-export const createChecklist = async (cardId,checklistName) => {
-    const response = await axios.post(
-        `${BASE_URL}/checklists`,
+export const createChecklist = async (cardId, checklistName) => {
+    const response = await trelloApi.post(
+        `/checklists`,
         {},
         {
             params: {
+                ...authParams,
                 idCard: cardId,
                 name: checklistName,
-                key: API_KEY,
-                token: TOKEN,
             },
         }
     );
@@ -38,13 +28,10 @@ export const createChecklist = async (cardId,checklistName) => {
 };
 
 export const deleteChecklist = async (checklistId) => {
-    await axios.delete(
-        `${BASE_URL}/checklists/${checklistId}`,
+    await trelloApi.delete(
+        `/checklists/${checklistId}`,
         {
-            params: {
-                key: API_KEY,
-                token: TOKEN,
-            },
+            params: authParams,
         }
     );
 };

@@ -8,7 +8,6 @@ import CreateListModal from "../components/modals/CreateListModal";
 import CreateCardModal from "../components/modals/CreateCardModal";
 
 import { getLists, createList, deleteList, } from "../services/listService";
-
 import { getCards, createCard, deleteCard, } from "../services/cardService";
 
 export default function BoardDetailsPage() {
@@ -17,17 +16,11 @@ export default function BoardDetailsPage() {
     const [cards, setCards] = useState({});
 
     const [open, setOpen] = useState(false);
-
     const [listName, setListName] = useState("");
-
     const [cardName, setCardName] = useState("");
-
     const [selectedListId, setSelectedListId] = useState(null);
-
     const [cardModalOpen, setCardModalOpen] = useState(false);
-
     const [selectedCard, setSelectedCard] = useState(null);
-
     const [checklistModalOpen, setChecklistModalOpen] = useState(false);
 
     const fetchCards = async (listId) => {
