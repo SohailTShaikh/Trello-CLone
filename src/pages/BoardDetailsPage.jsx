@@ -29,7 +29,6 @@ export default function BoardDetailsPage() {
 
             setCards((prev) => ({ ...prev, [listId]: data }));
         } catch (error) {
-            console.log(error);
         }
     };
 
@@ -41,7 +40,6 @@ export default function BoardDetailsPage() {
 
             data.forEach((list) => fetchCards(list.id));
         } catch (error) {
-            console.log(error);
         }
     };
 

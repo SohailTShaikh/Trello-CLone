@@ -14,7 +14,6 @@ export default function BoardsPage() {
       const data = await getBoards();
       setBoards(data);
     } catch (error) {
-      console.error("Error fetching boards:", error);
     }
   };
 
@@ -33,7 +32,6 @@ export default function BoardsPage() {
 
       fetchBoards();
     } catch (error) {
-      console.error("Error creating board:", error);
     }
   };
 

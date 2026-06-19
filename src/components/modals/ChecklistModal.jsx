@@ -18,7 +18,6 @@ export default function ChecklistModal({ open, onClose, card }) {
 
             setChecklists(data);
         } catch (error) {
-            console.log(error);
         }
     };
 
@@ -42,7 +41,6 @@ export default function ChecklistModal({ open, onClose, card }) {
 
                 fetchChecklists();
             } catch (error) {
-                console.log(error);
             }
         };
 
@@ -55,7 +53,6 @@ export default function ChecklistModal({ open, onClose, card }) {
 
                 fetchChecklists();
             } catch (error) {
-                console.log(error);
             }
         };
 
@@ -73,7 +70,6 @@ export default function ChecklistModal({ open, onClose, card }) {
 
             fetchChecklists();
         } catch (error) {
-            console.log(error);
         }
     };
 
@@ -89,7 +85,6 @@ export default function ChecklistModal({ open, onClose, card }) {
 
             fetchChecklists();
         } catch (error) {
-            console.log(error);
         }
     };
 
@@ -105,7 +100,6 @@ export default function ChecklistModal({ open, onClose, card }) {
 
             fetchChecklists();
         } catch (error) {
-            console.log(error);
         }
     };
 
