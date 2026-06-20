@@ -3,6 +3,7 @@ import { useEffect, useState, } from "react";
 import { getChecklists, createChecklist, deleteChecklist, } from "../../services/checklistService";
 import { Checkbox, Progress, } from "antd";
 import { createCheckItem, deleteCheckItem, updateCheckItemState, } from "../../services/checkItemService";
+import { toast } from "react-toastify";
 
 export default function ChecklistModal({ open, onClose, card }) {
 
@@ -18,6 +19,7 @@ export default function ChecklistModal({ open, onClose, card }) {
 
             setChecklists(data);
         } catch (error) {
+            toast.error("Failed to load");
         }
     };
 
@@ -41,6 +43,7 @@ export default function ChecklistModal({ open, onClose, card }) {
 
                 fetchChecklists();
             } catch (error) {
+                toast.error("Failed to load");
             }
         };
 
@@ -53,6 +56,7 @@ export default function ChecklistModal({ open, onClose, card }) {
 
                 fetchChecklists();
             } catch (error) {
+                toast.error("Failed to delete");
             }
         };
 
@@ -70,6 +74,7 @@ export default function ChecklistModal({ open, onClose, card }) {
 
             fetchChecklists();
         } catch (error) {
+            toast.error("Failed to create");
         }
     };
 
@@ -85,6 +90,7 @@ export default function ChecklistModal({ open, onClose, card }) {
 
             fetchChecklists();
         } catch (error) {
+            toast.error("Failed to delete");
         }
     };
 
@@ -100,6 +106,7 @@ export default function ChecklistModal({ open, onClose, card }) {
 
             fetchChecklists();
         } catch (error) {
+            toast.error("Failed to update");
         }
     };
 
@@ -147,11 +154,12 @@ export default function ChecklistModal({ open, onClose, card }) {
                                             <Checkbox
                                                 checked={item.state === "complete"}
                                                 onChange={() => handleToggleCheckItem(item)}
-                                                style={{alignItems: "flex-start", whiteSpace: "normal", maxWidth: "100%",
+                                                style={{
+                                                    alignItems: "flex-start", whiteSpace: "normal", maxWidth: "100%",
                                                 }}
                                             >
-                                                <span style={{display: "inline",whiteSpace: "normal",overflowWrap: "anywhere",wordBreak: "break-word"}}
-                                                    className={item.state === "complete"? "line-through text-gray-400" : ""}
+                                                <span style={{ display: "inline", whiteSpace: "normal", overflowWrap: "anywhere", wordBreak: "break-word" }}
+                                                    className={item.state === "complete" ? "line-through text-gray-400" : ""}
                                                 >
                                                     {item.name}
                                                 </span>

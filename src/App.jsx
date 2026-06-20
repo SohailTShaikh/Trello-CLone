@@ -2,28 +2,15 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import BoardsPage from "./pages/BoardsPage";
 import BoardDetailsPage from "./pages/BoardDetailsPage";
+import { ToastContainer } from "react-toastify";
+import AppRoutes from "./routes/AppRoutes";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Navigate to="/boards" />} />
-      <Route
-        path="/boards"
-        element={
-          <MainLayout>
-            <BoardsPage />
-          </MainLayout>
-        }
-      />
-      <Route
-        path="/boards/:boardId"
-        element={
-          <MainLayout>
-            <BoardDetailsPage />
-          </MainLayout>
-        }
-      />
-    </Routes>
+    <>
+      <AppRoutes />
+      <ToastContainer position="top-right" autoClose={3000} />
+    </>
   );
 }
 
