@@ -133,7 +133,7 @@ export default function ChecklistModal({ open, onClose, card }) {
                 {checklists.map((checklist) => (
                     <Card key={checklist.id} bodyStyle={{ padding: 16, overflow: "hidden" }}>
                         <div className="mb-4 flex items-start justify-between gap-2">
-                            <h3 className="flex-1 min-w-0 break-words font-semibold">
+                            <h3 className="flex-1 min-w-0 wrap-break-word font-semibold">
                                 {checklist.name}
                             </h3>
 

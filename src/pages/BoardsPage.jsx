@@ -51,8 +51,8 @@ export default function BoardsPage() {
           <Row gutter={[16, 16]}>
             {boards.map((board) => (
               <Col xs={24} sm={12} md={8} lg={6} key={board.id}>
-                <Card hoverable onClick={() => navigate(`/boards/${board.id}`)} className="h-[120px] overflow-hidden rounded-xl border-0">
-                  <div className="flex h-full items-end bg-gradient-to-r from-blue-600 to-cyan-500 p-4">
+                <Card hoverable onClick={() => navigate(`/boards/${board.id}`)} className="h-30 overflow-hidden rounded-xl border-0">
+                  <div className="flex h-full items-end bg-linear-to-r from-blue-600 to-cyan-500 p-4">
                     <h3 className="text-lg font-semibold text-white">
                       {board.name}
                     </h3>
@@ -62,7 +62,7 @@ export default function BoardsPage() {
             ))}
 
             <Col xs={24} sm={12} md={8} lg={6}>
-              <Card hoverable onClick={() => setOpen(true)} className="h-[120px] cursor-pointer rounded-xl">
+              <Card hoverable onClick={() => setOpen(true)} className="h-30 cursor-pointer rounded-xl">
                 <div className="flex h-full items-center justify-center text-lg font-medium text-gray-600">
                   + Create New Board
                 </div>

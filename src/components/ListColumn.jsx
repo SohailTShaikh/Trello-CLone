@@ -4,7 +4,7 @@ import CardItem from "./items/CardItem";
 
 export default function ListColumn({ list, cards, onDeleteList, onAddCard, onDeleteCard, onOpenChecklist, }) {
     return (
-        <Card className="min-w-[300px] shrink-0" title={list.name} extra={
+        <Card className="min-w-75 shrink-0" title={list.name} extra={
             <Button size="small" onClick={() => onDeleteList(list.id)}>
                 Delete
             </Button>

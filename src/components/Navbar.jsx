@@ -9,7 +9,7 @@ export default function Navbar() {
 
   return (
     <Header style={{ padding: 10 }}
-      className="relative flex items-center justify-center bg-[#1d2125] p-[10px]  border-b border-[#2c333a]">
+      className="relative flex items-center justify-center bg-[#1d2125] p-2.5 border-b border-[#2c333a]">
       <button onClick={() => navigate("/boards")} className="absolute left-6 flex items-center gap-2 rounded-lg px-3 py-2 text-white hover:bg-[#2c333a]">
         <HomeOutlined />
         <span>Boards</span>

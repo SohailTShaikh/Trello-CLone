@@ -121,7 +121,7 @@ export default function BoardDetailsPage() {
                         )
                         )}
 
-                        <Card hoverable onClick={() => setOpen(true)} className="min-w-[300px] cursor-pointer">
+                        <Card hoverable onClick={() => setOpen(true)} className="min-w-75 cursor-pointer">
                             + Add Another List
                         </Card>
                     </div>
