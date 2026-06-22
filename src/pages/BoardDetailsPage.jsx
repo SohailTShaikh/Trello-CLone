@@ -11,6 +11,7 @@ import CreateCardModal from "../components/modals/CreateCardModal";
 import { getLists, createList, deleteList, } from "../services/listService";
 import { getCards, createCard, deleteCard, } from "../services/cardService";
 import { getBoard } from "../services/boardService";
+import { toast } from "react-toastify";
 
 export default function BoardDetailsPage() {
     const { boardId } = useParams();
@@ -30,7 +31,9 @@ export default function BoardDetailsPage() {
         try {
             const data = await getBoard(boardId);
             setBoardName(data.name);
-        } catch (error) { }
+        } catch {
+            toast.error("Failed to fetch board");
+         }
     };
 
     const fetchCards = async (listId) => {
@@ -38,7 +41,8 @@ export default function BoardDetailsPage() {
             const data = await getCards(listId);
 
             setCards((prev) => ({ ...prev, [listId]: data }));
-        } catch (error) {
+        } catch {
+            toast.error("Failed to fetch cards");
         }
     };
 
@@ -49,7 +53,8 @@ export default function BoardDetailsPage() {
             setLists(data);
 
             data.forEach((list) => fetchCards(list.id));
-        } catch (error) {
+        } catch {
+            toast.error("Failed to fetch list");
         }
     };
 
@@ -147,5 +152,5 @@ export default function BoardDetailsPage() {
             />
         </>
     );
-}
+}                             
 

@@ -3,6 +3,7 @@ import { Card, Modal, Input, Row, Col } from "antd";
 import { getBoards, createBoard } from "../services/boardService";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { toast } from "react-toastify";
 
 export default function BoardsPage() {
   const [boards, setBoards] = useState([]);
@@ -14,7 +15,8 @@ export default function BoardsPage() {
     try {
       const data = await getBoards();
       setBoards(data);
-    } catch (error) {
+    } catch {
+      toast.error("Failed to fetch");
     }
   };
 
@@ -32,7 +34,8 @@ export default function BoardsPage() {
       setBoardName("");
 
       fetchBoards();
-    } catch (error) {
+    } catch {
+      toast.error("Failed to create");
     }
   };
 

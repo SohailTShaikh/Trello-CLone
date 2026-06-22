@@ -18,7 +18,7 @@ export default function ChecklistModal({ open, onClose, card }) {
             const data = await getChecklists(card.id);
 
             setChecklists(data);
-        } catch (error) {
+        } catch {
             toast.error("Failed to load");
         }
     };
@@ -42,7 +42,7 @@ export default function ChecklistModal({ open, onClose, card }) {
                 setChecklistName("");
 
                 fetchChecklists();
-            } catch (error) {
+            } catch {
                 toast.error("Failed to load");
             }
         };
@@ -55,7 +55,7 @@ export default function ChecklistModal({ open, onClose, card }) {
                 );
 
                 fetchChecklists();
-            } catch (error) {
+            } catch {
                 toast.error("Failed to delete");
             }
         };
@@ -73,7 +73,7 @@ export default function ChecklistModal({ open, onClose, card }) {
             }));
 
             fetchChecklists();
-        } catch (error) {
+        } catch {
             toast.error("Failed to create");
         }
     };
@@ -89,7 +89,7 @@ export default function ChecklistModal({ open, onClose, card }) {
             );
 
             fetchChecklists();
-        } catch (error) {
+        } catch {
             toast.error("Failed to delete");
         }
     };
@@ -105,7 +105,7 @@ export default function ChecklistModal({ open, onClose, card }) {
             );
 
             fetchChecklists();
-        } catch (error) {
+        } catch {
             toast.error("Failed to update");
         }
     };
