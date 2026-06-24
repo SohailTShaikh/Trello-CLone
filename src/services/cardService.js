@@ -1,38 +1,19 @@
-
-import { trelloApi, authParams } from "../api/trelloApi";
+import { trelloApi } from '../api/trelloApi'
 
 export const getCards = async (listId) => {
-  const response = await trelloApi.get(
-    `/lists/${listId}/cards`,
-    {
-      params: authParams,
-    }
-  );
+  const response = await trelloApi.get(`/lists/${listId}/cards`)
 
-  return response.data;
-};
+  return response.data
+}
 
 export const createCard = async (listId, name) => {
-  const response = await trelloApi.post(
-    "/cards",
-    null,
-    {
-      params: {
-        ...authParams,
-        idList: listId,
-        name,
-      },
-    }
-  );
+  const response = await trelloApi.post('/cards', null, {
+    params: { idList: listId, name },
+  })
 
-  return response.data;
-};
+  return response.data
+}
 
 export const deleteCard = async (cardId) => {
-  await trelloApi.delete(
-    `/cards/${cardId}`,
-    {
-      params: authParams,
-    }
-  );
-};
+  await trelloApi.delete(`/cards/${cardId}`)
+}

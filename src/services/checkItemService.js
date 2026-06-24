@@ -1,40 +1,29 @@
-import { trelloApi, authParams } from "../api/trelloApi";
+import { trelloApi } from '../api/trelloApi'
 
 export const createCheckItem = async (checklistId, name) => {
-    const response = await trelloApi.post(
-        `/checklists/${checklistId}/checkItems`,
-        null,
-        {
-            params: {
-                ...authParams,
-                name,
-            },
-        }
-    );
+  const response = await trelloApi.post(
+    `/checklists/${checklistId}/checkItems`,
+    null,
+    {
+      params: { name },
+    },
+  )
 
-    return response.data;
-};
+  return response.data
+}
 
 export const deleteCheckItem = async (checklistId, checkItemId) => {
-    await trelloApi.delete(
-        `/checklists/${checklistId}/checkItems/${checkItemId}`,
-        {
-            params: authParams,
-        }
-    );
-};
+  await trelloApi.delete(`/checklists/${checklistId}/checkItems/${checkItemId}`)
+}
 
 export const updateCheckItemState = async (cardId, checkItemId, state) => {
-    const response = await trelloApi.put(
-        `/cards/${cardId}/checkItem/${checkItemId}`,
-        null,
-        {
-            params: {
-                ...authParams,
-                state,
-            },
-        }
-    );
+  const response = await trelloApi.put(
+    `/cards/${cardId}/checkItem/${checkItemId}`,
+    null,
+    {
+      params: { state },
+    },
+  )
 
-    return response.data;
-};
+  return response.data
+}

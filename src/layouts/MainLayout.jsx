@@ -1,11 +1,13 @@
+import { Outlet } from 'react-router-dom'
+import Navbar from '../components/Navbar'
 
-import Navbar from "../components/Navbar";
-
-export default function MainLayout({ children }) {
+export default function MainLayout() {
   return (
     <div className="min-h-screen bg-[#1d2125]">
       <Navbar />
-      <main>{children}</main>
+      <main>
+        <Outlet />
+      </main>
     </div>
-  );
+  )
 }

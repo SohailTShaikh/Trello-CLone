@@ -1,5 +1,5 @@
-import { ToastContainer } from "react-toastify";
-import AppRoutes from "./routes/AppRoutes";
+import { ToastContainer } from 'react-toastify'
+import AppRoutes from './routes/AppRoutes'
 
 function App() {
   return (
@@ -7,7 +7,7 @@ function App() {
       <AppRoutes />
       <ToastContainer position="top-right" autoClose={3000} />
     </>
-  );
+  )
 }
 
-export default App;
+export default App
