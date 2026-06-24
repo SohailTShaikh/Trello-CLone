@@ -1,3 +1,5 @@
+import { Button } from 'antd'
+
 export default function CardItem({ card, listId, onDelete, onOpenChecklist }) {
   return (
     <div
@@ -7,7 +9,7 @@ export default function CardItem({ card, listId, onDelete, onOpenChecklist }) {
       <div className="flex items-center justify-between">
         <span>{card.name}</span>
 
-        <button
+        <Button
           onClick={(e) => {
             e.stopPropagation()
             onDelete(card.id, listId)
@@ -15,7 +17,7 @@ export default function CardItem({ card, listId, onDelete, onOpenChecklist }) {
           className="text-red-500"
         >
           ✕
-        </button>
+        </Button>
       </div>
     </div>
   )

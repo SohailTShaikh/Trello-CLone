@@ -23,7 +23,7 @@ export default function ChecklistModal({ open, onClose, card }) {
 
     try {
       const data = await getChecklists(card.id)
-
+      console.log(data)
       setChecklists(data)
     } catch {
       toast.error('Failed to load')
