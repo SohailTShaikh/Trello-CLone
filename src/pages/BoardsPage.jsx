@@ -1,41 +1,37 @@
 import { useEffect, useState } from 'react'
 import { Card, Modal, Input, Row, Col } from 'antd'
-import { getBoards, createBoard } from '../services/boardService'
 import { useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { toast } from 'react-toastify'
+import { useDispatch, useSelector } from 'react-redux'
+
+import { fetchBoards, addBoard } from '../features/boards/boardThunk'
 
 export default function BoardsPage() {
-  const [boards, setBoards] = useState([])
+  const navigate = useNavigate()
+  const dispatch = useDispatch()
+
+  const { boards, loading } = useSelector((state) => state.boards)
+
   const [open, setOpen] = useState(false)
   const [boardName, setBoardName] = useState('')
-  const navigate = useNavigate()
-
-  const fetchBoards = async () => {
-    try {
-      const data = await getBoards()
-      setBoards(data)
-    } catch {
-      toast.error('Failed to fetch')
-    }
-  }
 
   useEffect(() => {
-    fetchBoards()
-  }, [])
+    dispatch(fetchBoards())
+  }, [dispatch])
 
   const handleCreateBoard = async () => {
     if (!boardName.trim()) return
 
     try {
-      await createBoard(boardName)
+      await dispatch(addBoard(boardName)).unwrap()
+
+      toast.success('Board created')
 
       setOpen(false)
       setBoardName('')
-
-      fetchBoards()
-    } catch {
-      toast.error('Failed to create')
+    } catch (error) {
+      toast.error(error)
     }
   }
 
@@ -51,7 +47,7 @@ export default function BoardsPage() {
 
           <Row gutter={[16, 16]}>
             {boards.map((board) => (
-              <Col xs={24} sm={12} md={8} lg={6} key={board.id}>
+              <Col key={board.id} xs={24} sm={12} md={8} lg={6}>
                 <Card
                   hoverable
                   onClick={() => navigate(`/boards/${board.id}`)}
@@ -78,6 +74,10 @@ export default function BoardsPage() {
               </Card>
             </Col>
           </Row>
+
+          {loading && (
+            <div className="mt-4 text-center text-white">Loading...</div>
+          )}
         </div>
       </div>
 
@@ -85,11 +85,11 @@ export default function BoardsPage() {
         title="Create Board"
         open={open}
         onOk={handleCreateBoard}
+        okText="Create"
         onCancel={() => {
           setOpen(false)
           setBoardName('')
         }}
-        okText="Create"
       >
         <Input
           placeholder="Enter board name"
