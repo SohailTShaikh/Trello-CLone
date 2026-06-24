@@ -8,15 +8,14 @@ import ListColumn from '../components/ListColumn'
 import CreateListModal from '../components/modals/CreateListModal'
 import CreateCardModal from '../components/modals/CreateCardModal'
 
-import { getCards, createCard, deleteCard } from '../services/cardService'
 import { getBoard } from '../services/boardService'
 import { toast } from 'react-toastify'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchLists, addList, removeList } from '../features/lists/listThunk'
+import { fetchCards, addCard, removeCard } from '../features/cards/cardThunk'
 
 export default function BoardDetailsPage() {
   const { boardId } = useParams()
-  const [cards, setCards] = useState({})
 
   const [open, setOpen] = useState(false)
   const [listName, setListName] = useState('')
@@ -29,6 +28,7 @@ export default function BoardDetailsPage() {
 
   const dispatch = useDispatch()
   const { lists } = useSelector((state) => state.lists)
+  const { cards } = useSelector((state) => state.cards)
 
   const fetchBoard = async () => {
     try {
@@ -36,16 +36,6 @@ export default function BoardDetailsPage() {
       setBoardName(data.name)
     } catch {
       toast.error('Failed to fetch board')
-    }
-  }
-
-  const fetchCards = async (listId) => {
-    try {
-      const data = await getCards(listId)
-
-      setCards((prev) => ({ ...prev, [listId]: data }))
-    } catch {
-      toast.error('Failed to fetch cards')
     }
   }
 
@@ -92,31 +82,42 @@ export default function BoardDetailsPage() {
 
   useEffect(() => {
     lists.forEach((list) => {
-      fetchCards(list.id)
+      dispatch(fetchCards(list.id))
     })
-  }, [lists])
+  }, [lists, dispatch])
 
   const handleCreateCard = async () => {
     if (!cardName.trim()) return
 
     try {
-      await createCard(selectedListId, cardName)
+      await dispatch(
+        addCard({
+          listId: selectedListId,
+          name: cardName,
+        }),
+      ).unwrap()
 
       setCardName('')
       setCardModalOpen(false)
 
-      fetchCards(selectedListId)
-    } catch {
-      toast.error('Failed to create card')
+      toast.success('Card created')
+    } catch (error) {
+      toast.error(error)
     }
   }
 
   const handleDeleteCard = async (cardId, listId) => {
     try {
-      await deleteCard(cardId)
-      fetchCards(listId)
-    } catch {
-      toast.error('Failed to delete card')
+      await dispatch(
+        removeCard({
+          cardId,
+          listId,
+        }),
+      ).unwrap()
+
+      toast.success('Card deleted')
+    } catch (error) {
+      toast.error(error)
     }
   }
 
