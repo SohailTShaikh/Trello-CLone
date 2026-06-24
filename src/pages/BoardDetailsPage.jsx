@@ -118,7 +118,7 @@ export default function BoardDetailsPage() {
       </Helmet>
 
       <div className="h-[calc(100vh-64px)] bg-[#135486]">
-        <div className="h-full overflow-x-auto overflow-y-hidden p-4">
+        <div className="h-full overflow-x-auto p-4">
           <div className="flex min-w-max items-start gap-4">
             {lists.map((list) => (
               <ListColumn
