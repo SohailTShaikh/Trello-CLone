@@ -1,62 +1,53 @@
 import { Modal, Button, Input, Card } from 'antd'
 import { useEffect, useState } from 'react'
-import {
-  getChecklists,
-  createChecklist,
-  deleteChecklist,
-} from '../../services/checklistService'
 import { Checkbox, Progress } from 'antd'
+import { useDispatch, useSelector } from 'react-redux'
 import {
-  createCheckItem,
-  deleteCheckItem,
-  updateCheckItemState,
-} from '../../services/checkItemService'
-import { toast } from 'react-toastify'
+  fetchChecklists,
+  addChecklist,
+  removeChecklist,
+  addCheckItem,
+  removeCheckItem,
+  toggleCheckItem,
+} from '../../features/checklists/checklistThunk'
 
 export default function ChecklistModal({ open, onClose, card }) {
-  const [checklists, setChecklists] = useState([])
   const [checklistName, setChecklistName] = useState('')
   const [itemNames, setItemNames] = useState({})
+  const dispatch = useDispatch()
 
-  const fetchChecklists = async () => {
-    if (!card) return
-
-    try {
-      const data = await getChecklists(card.id)
-
-      setChecklists(data)
-    } catch {
-      toast.error('Failed to load')
-    }
-  }
+  const checklists = useSelector(
+    (state) => state.checklists.checklists[card?.id] || [],
+  )
 
   useEffect(() => {
-    if (open) {
-      fetchChecklists()
+    if (open && card) {
+      dispatch(fetchChecklists(card.id))
     }
-  }, [open, card])
+  }, [open, card, dispatch])
 
   const handleCreateChecklist = async () => {
     if (!checklistName.trim()) return
 
     try {
-      await createChecklist(card.id, checklistName)
+      await dispatch(
+        addChecklist({
+          cardId: card.id,
+          name: checklistName,
+        }),
+      ).unwrap()
 
       setChecklistName('')
-
-      fetchChecklists()
-    } catch {
-      toast.error('Failed to load')
+    } catch (error) {
+      console.error(error)
     }
   }
 
   const handleDeleteChecklist = async (checklistId) => {
     try {
-      await deleteChecklist(checklistId)
-
-      fetchChecklists()
-    } catch {
-      toast.error('Failed to delete')
+      await dispatch(removeChecklist(checklistId)).unwrap()
+    } catch (error) {
+      console.error(error)
     }
   }
 
@@ -66,40 +57,48 @@ export default function ChecklistModal({ open, onClose, card }) {
     if (!itemName?.trim()) return
 
     try {
-      await createCheckItem(checklistId, itemName)
+      await dispatch(
+        addCheckItem({
+          cardId: card.id,
+          checklistId,
+          itemName,
+        }),
+      ).unwrap()
 
       setItemNames((prev) => ({
         ...prev,
         [checklistId]: '',
       }))
-
-      fetchChecklists()
-    } catch {
-      toast.error('Failed to create')
+    } catch (error) {
+      console.error(error)
     }
   }
 
   const handleDeleteCheckItem = async (checklistId, checkItemId) => {
     try {
-      await deleteCheckItem(checklistId, checkItemId)
-
-      fetchChecklists()
-    } catch {
-      toast.error('Failed to delete')
+      await dispatch(
+        removeCheckItem({
+          cardId: card.id,
+          checklistId,
+          checkItemId,
+        }),
+      ).unwrap()
+    } catch (error) {
+      console.error(error)
     }
   }
 
   const handleToggleCheckItem = async (checkItem) => {
     try {
-      await updateCheckItemState(
-        card.id,
-        checkItem.id,
-        checkItem.state === 'complete' ? 'incomplete' : 'complete',
-      )
-
-      fetchChecklists()
-    } catch {
-      toast.error('Failed to update')
+      await dispatch(
+        toggleCheckItem({
+          cardId: card.id,
+          checkItemId: checkItem.id,
+          state: checkItem.state === 'complete' ? 'incomplete' : 'complete',
+        }),
+      ).unwrap()
+    } catch (error) {
+      console.error(error)
     }
   }
 
