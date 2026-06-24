@@ -29,7 +29,6 @@ export default function ChecklistModal({ open, onClose, card }) {
       toast.error('Failed to load')
     }
   }
-
   useEffect(() => {
     if (open) {
       fetchChecklists()

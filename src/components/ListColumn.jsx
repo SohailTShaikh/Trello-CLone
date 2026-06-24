@@ -1,33 +1,23 @@
 import { Card, Button } from 'antd'
 import CardItem from './items/CardItem'
+import { useBoardContext } from '../context/BoardContext'
 
-export default function ListColumn({
-  list,
-  cards,
-  onDeleteList,
-  onAddCard,
-  onDeleteCard,
-  onOpenChecklist,
-}) {
+export default function ListColumn({ list, onAddCard }) {
+  const { cards, handleDeleteList } = useBoardContext()
+
   return (
     <Card
       className="min-w-75 shrink-0"
       title={list.name}
       extra={
-        <Button size="small" onClick={() => onDeleteList(list.id)}>
+        <Button size="small" onClick={() => handleDeleteList(list.id)}>
           Delete
         </Button>
       }
     >
       <div className="space-y-2">
-        {cards?.map((card) => (
-          <CardItem
-            key={card.id}
-            card={card}
-            listId={list.id}
-            onDelete={onDeleteCard}
-            onOpenChecklist={onOpenChecklist}
-          />
+        {cards[list.id]?.map((card) => (
+          <CardItem key={card.id} card={card} listId={list.id} />
         ))}
       </div>
 

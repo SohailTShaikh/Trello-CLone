@@ -1,7 +1,11 @@
-export default function CardItem({ card, listId, onDelete, onOpenChecklist }) {
+import { useBoardContext } from '../../context/BoardContext'
+
+export default function CardItem({ card, listId }) {
+  const { handleDeleteCard, openChecklistModal } = useBoardContext()
+
   return (
     <div
-      onClick={() => onOpenChecklist(card)}
+      onClick={() => openChecklistModal(card)}
       className="cursor-pointer rounded-lg bg-gray-100 p-3 shadow"
     >
       <div className="flex items-center justify-between">
@@ -10,7 +14,7 @@ export default function CardItem({ card, listId, onDelete, onOpenChecklist }) {
         <button
           onClick={(e) => {
             e.stopPropagation()
-            onDelete(card.id, listId)
+            handleDeleteCard(card.id, listId)
           }}
           className="text-red-500"
         >
