@@ -8,14 +8,14 @@ import ListColumn from '../components/ListColumn'
 import CreateListModal from '../components/modals/CreateListModal'
 import CreateCardModal from '../components/modals/CreateCardModal'
 
-import { getLists, createList, deleteList } from '../services/listService'
 import { getCards, createCard, deleteCard } from '../services/cardService'
 import { getBoard } from '../services/boardService'
 import { toast } from 'react-toastify'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchLists, addList, removeList } from '../features/lists/listThunk'
 
 export default function BoardDetailsPage() {
   const { boardId } = useParams()
-  const [lists, setLists] = useState([])
   const [cards, setCards] = useState({})
 
   const [open, setOpen] = useState(false)
@@ -26,6 +26,9 @@ export default function BoardDetailsPage() {
   const [selectedCard, setSelectedCard] = useState(null)
   const [checklistModalOpen, setChecklistModalOpen] = useState(false)
   const [boardName, setBoardName] = useState('')
+
+  const dispatch = useDispatch()
+  const { lists } = useSelector((state) => state.lists)
 
   const fetchBoard = async () => {
     try {
@@ -46,46 +49,52 @@ export default function BoardDetailsPage() {
     }
   }
 
-  const fetchLists = async () => {
-    try {
-      const data = await getLists(boardId)
-
-      setLists(data)
-
-      data.forEach((list) => fetchCards(list.id))
-    } catch {
-      toast.error('Failed to fetch list')
-    }
-  }
-
   useEffect(() => {
     fetchBoard()
-    fetchLists()
-  }, [boardId])
+
+    dispatch(fetchLists(boardId))
+  }, [boardId, dispatch])
 
   const handleCreateList = async () => {
     if (!listName.trim()) return
 
     try {
-      await createList(boardId, listName)
+      await dispatch(
+        addList({
+          boardId,
+          name: listName,
+        }),
+      ).unwrap()
 
       setListName('')
       setOpen(false)
 
-      fetchLists()
-    } catch {
-      toast.error('Failed to create list')
+      toast.success('List created')
+    } catch (error) {
+      toast.error(error)
     }
   }
 
   const handleDeleteList = async (listId) => {
     try {
-      await deleteList(listId)
-      fetchLists()
-    } catch {
-      toast.error('Failed to delete list')
+      await dispatch(
+        removeList({
+          boardId,
+          listId,
+        }),
+      ).unwrap()
+
+      toast.success('List deleted')
+    } catch (error) {
+      toast.error(error)
     }
   }
+
+  useEffect(() => {
+    lists.forEach((list) => {
+      fetchCards(list.id)
+    })
+  }, [lists])
 
   const handleCreateCard = async () => {
     if (!cardName.trim()) return
