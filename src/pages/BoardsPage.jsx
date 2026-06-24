@@ -11,7 +11,7 @@ export default function BoardsPage() {
   const navigate = useNavigate()
   const dispatch = useDispatch()
 
-  const { boards, loading } = useSelector((state) => state.boards)
+  const { boards } = useSelector((state) => state.boards)
 
   const [open, setOpen] = useState(false)
   const [boardName, setBoardName] = useState('')
@@ -74,10 +74,6 @@ export default function BoardsPage() {
               </Card>
             </Col>
           </Row>
-
-          {loading && (
-            <div className="mt-4 text-center text-white">Loading...</div>
-          )}
         </div>
       </div>
 
